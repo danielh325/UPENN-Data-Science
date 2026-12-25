@@ -1,47 +1,54 @@
 <div align="center">
 
-# College Basketball Outcome Prediction
+# College Basketball Outcome Prediction with Elo, Bayesian and Sequence Models
 
-**Elo ratings, regression, a Bayesian model and an attention LSTM, compared on the same games**
+<a href="https://eunchan.dev"><b>Eunchan Hwang</b></a><br>
+Duke University
 
-<img alt="Python" src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
-<img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white">
-<img alt="TensorFlow" src="https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white">
+**University of Pennsylvania data-science competition**
 
-[Portfolio](https://danielh325.github.io/eunchan/)
+<a href="linearReg.py"><img alt="Python: 3" src="https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white"></a>
+<a href="https://github.com/danielh325/UPENN-Data-Science/releases/tag/v1.0.0"><img alt="Code: v1.0.0" src="https://img.shields.io/badge/Code-v1.0.0-2E7D32?style=flat-square&logo=github&logoColor=white"></a>
 
 </div>
 
-## Overview
+**In short:** a custom Elo rating system for college basketball, compared with regression, a Bayesian model and an attention LSTM on the same 5,219 games.
 
-Models that predict college basketball results from box-score data, built for a University of Pennsylvania data-science competition.
+## News
 
-## Highlights
+- **2026-12-25** · Code release v1.0.0.
 
-- **Custom Elo system** with a K-factor, home-court advantage and margin-of-victory weighting.
-- Ratings update game by game in date order, so no future result leaks into training.
-- Win probabilities are judged on **calibration** as well as accuracy.
+## What is released
 
-## How it works
+- [x] Elo ratings with linear regression
+- [x] Bayesian model, attention LSTM and logistic-regression baseline
+- [x] The competition's box-score data
 
-- **Elo + linear regression (`linearReg.py`):** predicts point margin from Elo differences and per-team box-score features (2PT and 3PT field goals, free throws, blocks and more).
-- **Probabilistic and sequence models (`python.py`):** a Bayesian model in PyMC, an LSTM with attention for team form, and a logistic-regression baseline.
-- **Evaluation:** RMSE for margins. Log loss, Brier score, accuracy, precision, recall, ROC-AUC and calibration plots for win probabilities.
+## Results
 
-## Tech stack
+| Model | Target | RMSE |
+|---|---|---|
+| Elo + linear regression (`linearReg.py`) | Home team's winning margin | 12.8 points |
 
-Python · pandas · NumPy · scikit-learn · PyMC · TensorFlow/Keras · matplotlib · seaborn
+This error is measured on the same games the regression was fitted to, although the script labels it "Validation". Treat it as a fit, not a forecast. The other models print their metrics when run, and no benchmark is recorded here.
+
+## Method
+
+- **Elo ratings:** updated game by game in date order, weighted by margin of victory.
+- **Regression:** predicts the margin from the Elo difference and the two-point field goal difference.
+- **Bayesian model, LSTM and baseline (`python.py`):** a PyMC model, an LSTM with attention for team form, and logistic regression. They are judged on log loss, Brier score, ROC-AUC and calibration.
 
 ## Getting started
 
 ```bash
 git clone https://github.com/danielh325/UPENN-Data-Science.git
 cd UPENN-Data-Science
-pip install pandas numpy openpyxl scikit-learn pymc tensorflow matplotlib seaborn
-python linearReg.py
+pip install -r requirements.txt
+python linearReg.py     # under a minute
+python python.py        # Bayesian model and LSTM, slower
 ```
 
-## Project structure
+## Repository structure
 
 ```
 linearReg.py       Elo ratings + linear regression
@@ -52,7 +59,28 @@ Bombaclatt.xlsx    competition box-score data
 
 ## Limitations
 
-Competition code. The scripts print and plot their results, and no benchmark numbers are recorded here.
+- The regression uses box-score numbers from the game it is predicting, so it explains results and cannot forecast future games.
+- Every training row is a home game, so the regression cannot learn a home-court advantage and reports 0.
+
+## Citation
+
+```bibtex
+@software{hwang2026basketball,
+  author  = {Hwang, Eunchan},
+  title   = {College Basketball Outcome Prediction with Elo, Bayesian and Sequence Models},
+  year    = {2026},
+  version = {1.0.0},
+  url     = {https://github.com/danielh325/UPENN-Data-Science}
+}
+```
+
+## License
+
+No license has been chosen for this code yet, so please ask before reusing it. The box-score data belongs to the competition organizers.
+
+## Contact
+
+Questions and bug reports are welcome in [Issues](https://github.com/danielh325/UPENN-Data-Science/issues), or email [eunchan.hwang@duke.edu](mailto:eunchan.hwang@duke.edu). If this work helps yours, a star helps other people find it.
 
 ---
 
@@ -60,6 +88,6 @@ Competition code. The scripts print and plot their results, and no benchmark num
 
 **Eunchan (Daniel) Hwang** · BME + CS at Duke
 
-[Portfolio](https://danielh325.github.io/eunchan/) · [GitHub](https://github.com/danielh325) · [LinkedIn](https://www.linkedin.com/in/eunchan-hwang) · [Google Scholar](https://scholar.google.com/citations?user=YrZVmdQAAAAJ) · [Email](mailto:eunchan.hwang@duke.edu)
+[Portfolio](https://eunchan.dev) · [GitHub](https://github.com/danielh325) · [LinkedIn](https://www.linkedin.com/in/eunchan-hwang) · [Google Scholar](https://scholar.google.com/citations?user=YrZVmdQAAAAJ) · [Email](mailto:eunchan.hwang@duke.edu)
 
 </div>
