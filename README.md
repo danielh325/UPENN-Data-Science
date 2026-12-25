@@ -9,6 +9,7 @@ Duke University
 
 <a href="linearReg.py"><img alt="Python: 3" src="https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white"></a>
 <a href="https://github.com/danielh325/UPENN-Data-Science/releases/tag/v1.0.0"><img alt="Code: v1.0.0" src="https://img.shields.io/badge/Code-v1.0.0-2E7D32?style=flat-square&logo=github&logoColor=white"></a>
+<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-6A1B9A?style=flat-square"></a>
 
 </div>
 
@@ -76,7 +77,7 @@ Bombaclatt.xlsx    competition box-score data
 
 ## License
 
-No license has been chosen for this code yet, so please ask before reusing it. The box-score data belongs to the competition organizers.
+The code is released under the [MIT License](LICENSE). The box-score data belongs to the competition organizers.
 
 ## Contact
 
