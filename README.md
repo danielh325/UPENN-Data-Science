@@ -1,23 +1,21 @@
 <div align="center">
 
-# College Basketball Outcome Prediction with Elo, Bayesian and Sequence Models
+# College Basketball Outcome Prediction
 
-<a href="https://eunchan.dev"><b>Eunchan Hwang</b></a><br>
-Duke University
+**A custom Elo rating system against regression, Bayesian and sequence models**
 
-**University of Pennsylvania data-science competition**
+[Eunchan Hwang](https://eunchan.dev), Duke University · University of Pennsylvania data-science competition
 
-<a href="linearReg.py"><img alt="Python: 3" src="https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white"></a>
-<a href="https://github.com/danielh325/UPENN-Data-Science/releases/tag/v1.0.0"><img alt="Code: v1.0.0" src="https://img.shields.io/badge/Code-v1.0.0-2E7D32?style=flat-square&logo=github&logoColor=white"></a>
+<a href="https://github.com/danielh325/UPENN-Data-Science/releases/tag/v1.0.0"><img alt="Code: v1.0.0" src="https://img.shields.io/badge/Code-v1.0.0-2E7D32?style=flat-square"></a>
 <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-6A1B9A?style=flat-square"></a>
+
+<img src="docs/results.png" alt="Margin from the model against the actual margin for 5,219 games. The points follow the diagonal, with a typical error of 12.8 points." width="85%">
 
 </div>
 
-**In short:** a custom Elo rating system for college basketball, compared with regression, a Bayesian model and an attention LSTM on the same 5,219 games.
+**In short:** a custom Elo rating system for college basketball, combined with regression on **5,219 games**. The repo also has a Bayesian model and an attention LSTM for the same data.
 
-## News
-
-- **2026-12-25** · Code release v1.0.0.
+**Built with** Python · pandas · scikit-learn · PyMC · TensorFlow
 
 ## What is released
 
@@ -27,7 +25,7 @@ Duke University
 
 ## Results
 
-| Model | Target | RMSE |
+| Model | Target | Typical error (RMSE) |
 |---|---|---|
 | Elo + linear regression (`linearReg.py`) | Home team's winning margin | 12.8 points |
 
@@ -35,9 +33,9 @@ This error is measured on the same games the regression was fitted to, although 
 
 ## Method
 
-- **Elo ratings:** updated game by game in date order, weighted by margin of victory.
-- **Regression:** predicts the margin from the Elo difference and the two-point field goal difference.
-- **Bayesian model, LSTM and baseline (`python.py`):** a PyMC model, an LSTM with attention for team form, and logistic regression. They are judged on log loss, Brier score, ROC-AUC and calibration.
+1. **Elo ratings:** updated game by game in date order, weighted by margin of victory.
+2. **Regression:** predicts the margin from the Elo difference and the two-point field goal difference.
+3. **Bayesian model, LSTM and baseline (`python.py`):** a PyMC model, an LSTM with attention for team form, and logistic regression. They are judged on log loss, Brier score, ROC-AUC and calibration.
 
 ## Getting started
 
@@ -49,7 +47,7 @@ python linearReg.py     # under a minute
 python python.py        # Bayesian model and LSTM, slower
 ```
 
-## Repository structure
+## Project structure
 
 ```
 linearReg.py       Elo ratings + linear regression
@@ -77,18 +75,15 @@ Bombaclatt.xlsx    competition box-score data
 
 ## License
 
-The code is released under the [MIT License](LICENSE). The box-score data belongs to the competition organizers.
-
-## Contact
-
-Questions and bug reports are welcome in [Issues](https://github.com/danielh325/UPENN-Data-Science/issues), or email [eunchan.hwang@duke.edu](mailto:eunchan.hwang@duke.edu). If this work helps yours, a star helps other people find it.
+[MIT](LICENSE) for the code. The box-score data belongs to the competition organizers.
 
 ---
 
 <div align="center">
 
-**Eunchan (Daniel) Hwang** · BME + CS at Duke
+Questions or bugs? [Open an issue](https://github.com/danielh325/UPENN-Data-Science/issues). If this helped you, a star helps others find it.
 
-[Portfolio](https://eunchan.dev) · [GitHub](https://github.com/danielh325) · [LinkedIn](https://www.linkedin.com/in/eunchan-hwang) · [Google Scholar](https://scholar.google.com/citations?user=YrZVmdQAAAAJ) · [Email](mailto:eunchan.hwang@duke.edu)
+**[Eunchan Hwang](https://eunchan.dev)** · BME + CS at Duke<br>
+[GitHub](https://github.com/danielh325) · [LinkedIn](https://www.linkedin.com/in/eunchan-hwang) · [Google Scholar](https://scholar.google.com/citations?user=YrZVmdQAAAAJ) · [Email](mailto:eunchan.hwang@duke.edu)
 
 </div>
