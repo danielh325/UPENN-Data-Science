@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoops: every team, rated game by game</title>
+<meta name="description" content="Watch 356 women's college basketball teams rise and fall over the 2021–22 season, set up any matchup, and tune the ratings yourself.">
+<meta property="og:title" content="Hoops: every team, rated game by game"><meta property="og:type" content="website">
+<meta property="og:description" content="Watch a whole season of women's college basketball unfold, set up any matchup, and tune the ratings yourself.">
+<meta property="og:image" content="https://danielh325.github.io/UPENN-Data-Science/assets/preview.png">
+<meta name="theme-color" content="#c84c12">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%2326100a' stroke-width='2'><circle cx='16' cy='16' r='14' fill='%23e0601f'/><path d='M16 2v28M2 16h28M6 6c7 6 7 14 0 20M26 6c-7 6-7 14 0 20'/></svg>">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="hoops.css">
+</head>
+<body>
+<main>
+  <section class="season" aria-labelledby="title">
+    <div class="top">
+      <div><h1 id="title">Every team, rated game by game</h1>
+        <p>Each line is one women’s college team, 2021–22. Win and it climbs. Beat someone good and it climbs more.</p></div>
+      <form id="find" role="search"><label for="team">Follow a team</label><div class="row"><input id="team" list="teams" autocomplete="off" placeholder="Duke Blue Devils"><button>Follow</button></div><p id="find-note" role="status"></p></form>
+    </div>
+    <div class="chart"><canvas id="lines" role="img" aria-label="Team ratings over the season"></canvas><p id="tip" class="tip" hidden></p></div>
+    <div class="play"><button id="play" type="button">Play the season</button><input id="day" type="range" min="1" aria-label="Day of the season"><output id="date" for="day"></output></div>
+    <ul id="followed" class="followed" aria-label="Teams you follow"></ul>
+  </section>
+
+  <section class="match" aria-labelledby="match-title">
+    <h2 id="match-title">Set up a game</h2>
+    <div class="sides">
+      <div><label for="home">Home</label><input id="home" list="teams" autocomplete="off"><p id="home-r"></p></div>
+      <button id="swap" type="button" aria-label="Swap home and away">Swap</button>
+      <div><label for="away">Away</label><input id="away" list="teams" autocomplete="off"><p id="away-r"></p></div>
+    </div>
+    <label class="check"><input id="neutral" type="checkbox">Neutral court</label>
+    <div aria-live="polite"><p id="call" class="call"></p><div class="odds" aria-hidden="true"><div id="odds"></div></div><p id="odds-text"></p><p id="met"></p></div>
+  </section>
+
+  <section class="tune" aria-labelledby="tune-title">
+    <div><h2 id="tune-title">Tune it yourself</h2>
+      <p>These two numbers run the whole system. Move them and every rating on this page is worked out again.</p>
+      <label for="k">How much one game counts <output id="k-out" for="k"></output></label><input id="k" type="range" min="2" max="80" step="1" value="32">
+      <label for="adv">Head start for the home team <output id="adv-out" for="adv"></output></label><input id="adv" type="range" min="0" max="250" step="5" value="100">
+      <button id="default" type="button">Back to the original</button></div>
+    <div><dl><div class="big"><dt>Winners picked</dt><dd id="picked"></dd></div><div><dt>If you always pick the home team</dt><dd id="base"></dd></div><div><dt>Typical miss on the score</dt><dd id="miss"></dd></div></dl>
+      <p id="tested" class="fine"></p></div>
+  </section>
+
+  <section class="about" aria-labelledby="about-title">
+    <h2 id="about-title">What is real here</h2>
+    <ul><li><b>The games are real.</b> All 5,219 come from the box scores in a University of Pennsylvania data science competition.</li>
+      <li><b>Predictions never peek.</b> The rating before each game uses only earlier games. The first half of the season sets the scale and the second half is the test.</li>
+      <li><b>It only knows scores.</b> Injuries, travel and new players are invisible to it. It covers one season, so today’s teams are different.</li></ul>
+    <p class="links"><a href="https://github.com/danielh325/UPENN-Data-Science">Code and data on GitHub</a><a href="https://eunchan.dev">Made by Eunchan Hwang</a></p>
+  </section>
+</main>
+<datalist id="teams"></datalist>
+<script type="module" src="hoops.js"></script>
+</body>
+</html>

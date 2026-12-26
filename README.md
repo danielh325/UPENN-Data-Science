@@ -6,6 +6,7 @@
 
 [Eunchan Hwang](https://eunchan.dev), Duke University · University of Pennsylvania data-science competition
 
+<a href="https://danielh325.github.io/hoops/"><img alt="Live site: Hoops" src="https://img.shields.io/badge/Live%20site-Hoops-C84C12?style=flat-square"></a>
 <a href="https://github.com/danielh325/UPENN-Data-Science/releases/tag/v1.0.0"><img alt="Code: v1.0.0" src="https://img.shields.io/badge/Code-v1.0.0-2E7D32?style=flat-square"></a>
 <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-6A1B9A?style=flat-square"></a>
 
@@ -15,10 +16,13 @@
 
 **In short:** a custom Elo rating system for college basketball, combined with regression on **5,219 games**. The repo also has a Bayesian model and an attention LSTM for the same data.
 
+**[Try it in your browser](https://danielh325.github.io/hoops/)**: watch the season unfold, set up any matchup and tune the ratings yourself.
+
 **Built with** Python · pandas · scikit-learn · PyMC · TensorFlow
 
 ## What is released
 
+- [x] [Hoops](https://danielh325.github.io/hoops/), an interactive page that works out every rating live in the browser (`docs/`, tested with `node --test docs/`)
 - [x] Elo ratings with linear regression
 - [x] Bayesian model, attention LSTM and logistic-regression baseline
 - [x] The competition's box-score data
@@ -29,7 +33,11 @@
 |---|---|---|
 | Elo + linear regression (`linearReg.py`) | Home team's winning margin | 12.8 points |
 
-This error is measured on the same games the regression was fitted to, although the script labels it "Validation". Treat it as a fit, not a forecast. The other models print their metrics when run, and no benchmark is recorded here.
+The 12.8-point error is measured on the same games the regression was fitted to, although the script labels it "Validation". Treat it as a fit, not a forecast.
+
+**As a forecast,** the Elo ratings alone pick **73.8% of winners** in the 2,464 games from the second half of the season between teams with 13 or more games. Always picking the home team gets 58.5%. Each prediction uses only earlier games (`docs/elo.js`).
+
+The other models print their metrics when run, and no benchmark is recorded here.
 
 ## Method
 
@@ -54,12 +62,15 @@ linearReg.py       Elo ratings + linear regression
 python.py          Bayesian model, attention LSTM and logistic baseline
 mistralAI.py       small demo on simulated games
 Bombaclatt.xlsx    competition box-score data
+docs/              Hoops, the interactive page
+tools/             turns the box scores into the data file for the page
 ```
 
 ## Limitations
 
-- The regression uses box-score numbers from the game it is predicting, so it explains results and cannot forecast future games.
+- The regression uses box-score numbers from the game it is predicting, so it explains results and cannot forecast future games. The Elo ratings on the page can, since they only use scores of earlier games.
 - Every training row is a home game, so the regression cannot learn a home-court advantage and reports 0.
+- The Elo ratings know nothing about injuries, travel or new players, and cover one season of women's college basketball (2021–22).
 
 ## Citation
 

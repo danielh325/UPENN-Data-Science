@@ -1,0 +1,38 @@
+@font-face { font-family: Archivo; src: url(assets/archivo.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+:root { --ball: #c84c12; --seam: #26100a; --line: #fff3df; --floor: #f6e7cf; --ink: #26100a; --soft: #6d5141; color-scheme: light; }
+* { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--floor); color: var(--ink); font: 400 1.0625rem/1.5 Archivo, system-ui, sans-serif; }
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; } ul { list-style: none; }
+h1, h2 { font-weight: 800; letter-spacing: -.035em; line-height: 1; text-wrap: balance; } h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); max-width: 18ch; } h2 { font-size: clamp(2rem, 3.4vw, 3rem); }
+p { text-wrap: pretty; } [hidden] { display: none !important; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 6px; }
+button { min-height: 2.75rem; padding: 0 1.1rem; border: 2px solid currentColor; border-radius: 999px; background: none; color: inherit; font: 700 1rem/1 Archivo, system-ui, sans-serif; cursor: pointer; transition: background-color .15s, color .15s, scale .15s ease-out; } button:active { scale: .96; }
+input[type=text], input[list] { width: 100%; min-height: 2.75rem; padding: 0 .9rem; border: 2px solid currentColor; border-radius: 10px; background: none; color: inherit; font: 600 1rem/1.2 Archivo, system-ui, sans-serif; } ::placeholder { color: inherit; opacity: .75; }
+input[type=range] { appearance: none; color: inherit; width: 100%; height: 2.25rem; margin: 0; background: none; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: currentColor; } input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: currentColor; }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -11px; border: 0; border-radius: 50%; background: currentColor; } input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: currentColor; }
+
+/* pebbled leather */
+.season { display: grid; grid-template-rows: auto minmax(20rem, 1fr) auto auto; gap: 1rem; min-height: 100svh; padding: clamp(1.25rem, 3vw, 3rem); background: radial-gradient(circle at 2.5px 2.5px, #b3420d 1.3px, transparent 1.6px) 0 0 / 9px 9px, radial-gradient(circle at 2.5px 2.5px, #d45a20 1.2px, transparent 1.5px) 4.5px 4.5px / 9px 9px, var(--ball); color: #fff; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 4rem; } .top > div p { max-width: 34rem; margin-top: 1rem; font-weight: 600; }
+#find { width: min(23rem, 100%); font-weight: 700; } .row { display: flex; gap: .5rem; margin-top: .35rem; } #find p { min-height: 1.5rem; margin-top: .35rem; font-weight: 600; font-size: .9375rem; }
+.season input[list] { background: #97340a; border-color: #fff; } .season button { background: #fff; border-color: #fff; color: var(--seam); }
+.chart { position: relative; min-height: 20rem; } #lines { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.tip { position: absolute; left: 0; top: 0; padding: .45rem .7rem; border-radius: 8px; background: var(--seam); color: #fff; font-size: .9375rem; font-weight: 600; pointer-events: none; white-space: nowrap; }
+.play { display: flex; align-items: center; gap: 1.25rem; } .play button { flex: none; min-width: 10.5rem; } .play output { flex: none; min-width: 6.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.followed { display: flex; flex-wrap: wrap; gap: .5rem; } .followed button { min-height: 2.5rem; background: #97340a; color: #fff; border-color: transparent; font-weight: 600; } .followed button::after { content: "×"; margin-left: .5rem; }
+
+.match, .tune, .about { max-width: 78rem; margin: auto; padding: clamp(3.5rem, 7vw, 6.5rem) clamp(1.25rem, 3vw, 3rem) 0; }
+.sides { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1.25rem; align-items: end; margin-top: 1.75rem; } .sides label { display: block; margin-bottom: .35rem; font-weight: 700; } .sides p { min-height: 1.5rem; margin-top: .4rem; color: var(--soft); } #swap { margin-bottom: 1.9rem; }
+.match input[list] { min-height: 3.5rem; font-size: 1.25rem; font-weight: 700; background: #fffaf1; }
+.check { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; font-weight: 600; } .check input { width: 1.25rem; height: 1.25rem; accent-color: var(--ball); }
+.call { margin: 1.25rem 0 1.25rem; font-size: clamp(2.25rem, 6vw, 5rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; text-wrap: balance; }
+.odds { height: 1.75rem; border-radius: 6px; background: var(--seam); overflow: hidden; } .odds div { height: 100%; background: var(--ball); border-right: 4px solid var(--floor); transition: width .35s cubic-bezier(.23, 1, .32, 1); }
+#odds-text { margin-top: .75rem; font-weight: 600; } #met { margin-top: .25rem; color: var(--soft); }
+.tune { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); } .tune p { margin-top: 1rem; } .tune label { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; font-weight: 700; } .tune output { flex: none; font-variant-numeric: tabular-nums; } .tune button { margin-top: 1.25rem; }
+dl div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .85rem 0; border-top: 2px solid var(--ink); } dt { font-weight: 600; } dd { font-size: 1.75rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; } dl .big { display: block; border: 0; padding-top: 0; } .big dd { font-size: clamp(4.5rem, 10vw, 8.5rem); line-height: 1; letter-spacing: -.055em; color: #b83f0a; } .fine { color: var(--soft); font-size: .9375rem; }
+.about { padding-bottom: 4rem; } .about ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin: 1.5rem 0 2rem; } .links { display: flex; flex-wrap: wrap; gap: .5rem 2rem; font-weight: 700; } a { color: inherit; text-underline-offset: .2em; }
+@media (hover: hover) { button:hover { background: var(--seam); border-color: var(--seam); color: #fff; } .season button:hover { background: var(--seam); border-color: var(--seam); color: #fff; } a:hover { color: #b83f0a; } }
+@media (max-width: 760px) { .season { min-height: 0; grid-template-rows: none; } .chart { height: 22rem; } .play { flex-wrap: wrap; gap: .25rem 1rem; } .play button { min-width: 0; } .play input { order: 3; } .sides { grid-template-columns: 1fr; gap: .75rem; } #swap { margin: 0; justify-self: start; } .tune, .about ul { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
